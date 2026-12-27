@@ -62,7 +62,7 @@ def construct_apreq_from_ticket(ticket_data, sessionkey, crealm, cname, flags = 
 		if cb_data is not None:
 			cb_struct = ChannelBindingsStruct()
 			cb_struct.application_data = cb_data
-			ac.channel_binding = hashlib.md5(cb_struct.to_bytes()).digest()
+			ac.channel_binding = hashlib.md5(cb_struct.to_bytes(), usedforsecurity=False).digest()
 
 		chksum = {}
 		chksum['cksumtype'] = 0x8003
